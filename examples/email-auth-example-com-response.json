@@ -1,0 +1,87 @@
+{
+  "domain": "example.com",
+  "assessedAt": "2026-12-20T14:20:24.260Z",
+  "cached": false,
+  "passiveChecksOnly": true,
+  "score": 23,
+  "maxScore": 25,
+  "percentage": 92,
+  "details": {
+    "domain": "example.com",
+    "mxPresent": false,
+    "nullMx": true,
+    "mailProvider": "null_mx",
+    "mxRecords": [
+      {
+        "priority": 0,
+        "exchange": ""
+      }
+    ],
+    "spf": {
+      "present": true,
+      "record": "v=spf1 -all",
+      "allQualifier": "-all",
+      "lookupCount": 0,
+      "exceedsLookupLimit": false,
+      "multipleRecords": false
+    },
+    "dmarc": {
+      "present": true,
+      "record": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+      "policy": "reject",
+      "subdomainPolicy": "reject",
+      "pct": 100,
+      "hasRua": false,
+      "hasRuf": false
+    },
+    "dkim": {
+      "checkedSelectors": [
+        "default",
+        "google",
+        "selector1",
+        "selector2",
+        "k1",
+        "s1",
+        "s2",
+        "dkim",
+        "mail"
+      ],
+      "foundSelectors": [
+        "default",
+        "google",
+        "selector1",
+        "selector2",
+        "k1",
+        "s1",
+        "s2",
+        "dkim",
+        "mail"
+      ],
+      "present": true
+    },
+    "mtaSts": {
+      "txtPresent": false,
+      "txtRecord": null,
+      "policyFetched": false,
+      "mode": null,
+      "maxAge": null
+    },
+    "bimi": {
+      "present": false,
+      "record": null,
+      "hasLogo": false,
+      "hasAuthorityCert": false
+    },
+    "caaRecords": []
+  },
+  "remediations": [
+    {
+      "id": "EMAIL_DMARC_NO_RUA",
+      "severity": "LOW",
+      "category": "email_auth",
+      "issue": "DMARC record does not configure aggregate reporting (rua=).",
+      "recommendation": "Add a rua=mailto:... reporting address to monitor authentication failures and spoofing attempts.",
+      "impactPoints": 2
+    }
+  ]
+}

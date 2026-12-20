@@ -1,0 +1,182 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Orbitech DomainPosture — Vendor Domain Email, DNSSEC & TLS Security API",
+    "version": "1.0.0",
+    "description": "Passive, read-only 5-pillar third-party vendor domain security posture auditor: Email Auth (SPF, DKIM, DMARC, BIMI, MTA-STS), TLS Transport, HTTP Security Headers (HSTS, CSP, XFO), DNS Infrastructure (DNSSEC, CAA, dangling CNAMEs), and RFC 9116 security.txt. Strict SSRF guards. Paid-only (zero freebies).",
+    "contact": {
+      "name": "Orbitech LLC",
+      "url": "https://orbitechllc.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.orbitechllc.com",
+      "description": "Production Cloudflare Global Edge"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "orb_live_API_KEY"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/domain-posture/assess": {
+      "post": {
+        "operationId": "assessDomain",
+        "summary": "Full passive 5-pillar vendor domain security audit (0-100 score, grade, risk tier & remediations) (1 credit)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "example": "cloudflare.com"
+                  },
+                  "includeSecurityTxt": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "includeSitemap": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Full 5-pillar domain security posture report."
+          },
+          "402": {
+            "description": "Payment required."
+          }
+        }
+      }
+    },
+    "/v1/domain-posture/email-auth": {
+      "post": {
+        "operationId": "assessEmailAuth",
+        "summary": "Audit domain MX, SPF, DMARC, DKIM selectors, MTA-STS policy & BIMI (1 credit)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "example": "orbitechllc.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email authentication and anti-spoofing report."
+          },
+          "402": {
+            "description": "Payment required."
+          }
+        }
+      }
+    },
+    "/v1/domain-posture/headers": {
+      "post": {
+        "operationId": "assessHeaders",
+        "summary": "Audit domain TLS transport, HTTP-to-HTTPS redirect, HSTS, CSP & HTTP security headers (1 credit)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "example": "cloudflare.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "TLS and HTTP security headers audit report."
+          },
+          "402": {
+            "description": "Payment required."
+          }
+        }
+      }
+    },
+    "/v1/domain-posture/batch": {
+      "post": {
+        "operationId": "assessBatch",
+        "summary": "Batch-triage 1 to 10 vendor domains in parallel (1 credit per domain)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domains"
+                ],
+                "properties": {
+                  "domains": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "example": [
+                      "cloudflare.com",
+                      "stripe.com"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch triage report with average score and risk breakdown."
+          },
+          "402": {
+            "description": "Payment required."
+          }
+        }
+      }
+    }
+  }
+}

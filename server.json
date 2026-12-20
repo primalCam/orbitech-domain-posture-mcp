@@ -1,0 +1,133 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.orbitechllc/domain-posture",
+  "title": "Orbitech DomainPosture — Vendor Domain Email, DNSSEC & TLS Security MCP Server",
+  "description": "Passive 5-pillar vendor domain security audit: SPF/DKIM/DMARC, MTA-STS, DNSSEC, TLS & headers MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://api.orbitechllc.com/domain-posture",
+  "vendor": {
+    "name": "Orbitech LLC",
+    "url": "https://orbitechllc.com",
+    "legal": "https://legal.orbitechllc.com",
+    "address": "1250 Western Blvd, Ste L2 #423, Jacksonville, NC 28546"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.orbitechllc.com/mcp/domain-posture",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer orb_live_... API key obtained via Stripe Checkout",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "model": "paid_only",
+    "free_tier": false,
+    "currency": "USD",
+    "prepaid_packs": [
+      {
+        "slug": "starter",
+        "price_usd": 29,
+        "credits": 1000,
+        "buy_url": "https://api.orbitechllc.com/buy/domain-posture/starter"
+      },
+      {
+        "slug": "pro",
+        "price_usd": 99,
+        "credits": 5000,
+        "buy_url": "https://api.orbitechllc.com/buy/domain-posture/pro"
+      },
+      {
+        "slug": "scale",
+        "price_usd": 299,
+        "credits": 20000,
+        "buy_url": "https://api.orbitechllc.com/buy/domain-posture/scale"
+      }
+    ],
+    "metered_usd_per_call": 0.03
+  },
+  "tools": [
+    {
+      "name": "domain_assess",
+      "description": "Run a full passive 5-pillar third-party vendor domain security audit (Email Auth, TLS, HTTP Headers, DNS/DNSSEC/CAA, security.txt) returning a 0-100 score, letter grade, risk tier, and remediations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Vendor domain to audit (e.g. 'cloudflare.com', 'stripe.com')."
+          },
+          "includeSecurityTxt": {
+            "type": "boolean",
+            "description": "Check /.well-known/security.txt (default true)."
+          },
+          "includeSitemap": {
+            "type": "boolean",
+            "description": "Check robots.txt and sitemap.xml (default true)."
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "domain_email_auth",
+      "description": "Audit domain email anti-spoofing posture: MX, SPF (including 10-lookup check), DMARC, DKIM selectors, MTA-STS policy, and BIMI.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain to audit (e.g. 'orbitechllc.com')."
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "domain_headers",
+      "description": "Audit domain HTTPS/TLS transport, HTTP-to-HTTPS redirect, HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy, and cookies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain to audit."
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "domain_batch",
+      "description": "Batch-triage 1 to 10 vendor domains in parallel for third-party risk management (billed at 1 credit per domain).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "Array of 1 to 10 domains to audit."
+          }
+        },
+        "required": [
+          "domains"
+        ]
+      }
+    }
+  ]
+}

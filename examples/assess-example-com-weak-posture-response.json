@@ -1,0 +1,304 @@
+{
+  "domain": "example.com",
+  "assessedAt": "2026-12-20T14:20:24.234Z",
+  "cached": false,
+  "passiveChecksOnly": true,
+  "overallScore": 54,
+  "grade": "D",
+  "riskTier": "ELEVATED",
+  "pillars": {
+    "emailAuth": {
+      "category": "email_auth",
+      "label": "Email Authentication & Anti-Spoofing",
+      "score": 23,
+      "maxScore": 25,
+      "percentage": 92
+    },
+    "tlsTransport": {
+      "category": "tls_transport",
+      "label": "TLS & Transport Security",
+      "score": 17,
+      "maxScore": 25,
+      "percentage": 68
+    },
+    "httpHeaders": {
+      "category": "http_headers",
+      "label": "HTTP Security Headers",
+      "score": 2,
+      "maxScore": 25,
+      "percentage": 8
+    },
+    "dnsInfrastructure": {
+      "category": "dns_infrastructure",
+      "label": "DNS Infrastructure & Hygiene",
+      "score": 10,
+      "maxScore": 15,
+      "percentage": 67
+    },
+    "securityGovernance": {
+      "category": "security_governance",
+      "label": "Security Governance & Public Hygiene",
+      "score": 2,
+      "maxScore": 10,
+      "percentage": 20
+    }
+  },
+  "details": {
+    "emailAuth": {
+      "domain": "example.com",
+      "mxPresent": false,
+      "nullMx": true,
+      "mailProvider": "null_mx",
+      "mxRecords": [
+        {
+          "priority": 0,
+          "exchange": ""
+        }
+      ],
+      "spf": {
+        "present": true,
+        "record": "v=spf1 -all",
+        "allQualifier": "-all",
+        "lookupCount": 0,
+        "exceedsLookupLimit": false,
+        "multipleRecords": false
+      },
+      "dmarc": {
+        "present": true,
+        "record": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+        "policy": "reject",
+        "subdomainPolicy": "reject",
+        "pct": 100,
+        "hasRua": false,
+        "hasRuf": false
+      },
+      "dkim": {
+        "checkedSelectors": [
+          "default",
+          "google",
+          "selector1",
+          "selector2",
+          "k1",
+          "s1",
+          "s2",
+          "dkim",
+          "mail"
+        ],
+        "foundSelectors": [
+          "default",
+          "google",
+          "selector1",
+          "selector2",
+          "k1",
+          "s1",
+          "s2",
+          "dkim",
+          "mail"
+        ],
+        "present": true
+      },
+      "mtaSts": {
+        "txtPresent": false,
+        "txtRecord": null,
+        "policyFetched": false,
+        "mode": null,
+        "maxAge": null
+      },
+      "bimi": {
+        "present": false,
+        "record": null,
+        "hasLogo": false,
+        "hasAuthorityCert": false
+      }
+    },
+    "tlsTransport": {
+      "domain": "example.com",
+      "httpsReachable": true,
+      "httpToHttpsRedirect": false,
+      "httpStatus": 200,
+      "httpsStatus": 200,
+      "finalUrl": "https://example.com/",
+      "certificate": {
+        "reachable": true,
+        "authorized": true,
+        "authorizationError": null,
+        "protocol": "TLSv1.3",
+        "issuer": null,
+        "subject": "CN=example.com",
+        "subjectAltNames": [
+          "example.com"
+        ],
+        "validFrom": null,
+        "validTo": null,
+        "daysUntilExpiry": null,
+        "expired": false,
+        "expiringSoon": false,
+        "hostnameMatches": true,
+        "error": null
+      },
+      "hsts": {
+        "present": false,
+        "raw": null,
+        "maxAge": null,
+        "includeSubDomains": false,
+        "preload": false
+      }
+    },
+    "httpHeaders": {
+      "domain": "example.com",
+      "finalUrl": "https://example.com/",
+      "statusCode": 200,
+      "csp": {
+        "present": false,
+        "raw": null,
+        "hasUnsafeInline": false,
+        "hasUnsafeEval": false,
+        "hasWildcardDefaultOrScript": false,
+        "hasFrameAncestors": false
+      },
+      "xFrameOptions": null,
+      "xContentTypeOptions": null,
+      "referrerPolicy": null,
+      "permissionsPolicy": null,
+      "coop": null,
+      "corp": null,
+      "serverHeader": "cloudflare",
+      "xPoweredBy": null,
+      "leaksServerVersion": false
+    },
+    "dnsInfrastructure": {
+      "domain": "example.com",
+      "resolvedIps": [
+        "104.20.23.154",
+        "172.66.147.243",
+        "2606:4700:10::ac42:93f3",
+        "2606:4700:10::6814:179a"
+      ],
+      "caaPresent": false,
+      "caaRecords": [],
+      "dnssecEnabled": true,
+      "dnssecIndicator": "ds_or_ad_verified",
+      "nsRecords": [
+        "hera.ns.cloudflare.com",
+        "elliott.ns.cloudflare.com"
+      ],
+      "nsRedundant": true,
+      "cnameTargets": [],
+      "suspiciousCnameIndicators": []
+    },
+    "securityGovernance": {
+      "domain": "example.com",
+      "securityTxt": {
+        "checked": true,
+        "present": false,
+        "url": null,
+        "hasContact": false,
+        "hasExpires": false,
+        "expiresAt": null,
+        "isExpired": null
+      },
+      "robotsTxt": {
+        "checked": true,
+        "present": false,
+        "exposedSensitivePaths": [],
+        "sitemapDirectives": []
+      },
+      "sitemap": {
+        "checked": true,
+        "available": false,
+        "url": null
+      }
+    }
+  },
+  "remediations": [
+    {
+      "id": "HDR_CSP_MISSING",
+      "severity": "HIGH",
+      "category": "http_headers",
+      "issue": "Content-Security-Policy (CSP) header is missing.",
+      "recommendation": "Deploy a Content-Security-Policy restricting script-src, default-src, and frame-ancestors.",
+      "impactPoints": 8
+    },
+    {
+      "id": "TLS_HSTS_MISSING",
+      "severity": "MEDIUM",
+      "category": "tls_transport",
+      "issue": "Strict-Transport-Security (HSTS) header is missing.",
+      "recommendation": "Add 'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload' on HTTPS responses.",
+      "impactPoints": 5
+    },
+    {
+      "id": "DNS_CAA_MISSING",
+      "severity": "MEDIUM",
+      "category": "dns_infrastructure",
+      "issue": "No DNS CAA (Certificate Authority Authorization) records published.",
+      "recommendation": "Publish CAA records restricting which Certificate Authorities may issue TLS certificates for this domain.",
+      "impactPoints": 5
+    },
+    {
+      "id": "HDR_CLICKJACKING_MISSING",
+      "severity": "MEDIUM",
+      "category": "http_headers",
+      "issue": "Neither X-Frame-Options (DENY/SAMEORIGIN) nor CSP frame-ancestors is set.",
+      "recommendation": "Set 'X-Frame-Options: DENY' (or SAMEORIGIN) and CSP 'frame-ancestors' to prevent clickjacking.",
+      "impactPoints": 4
+    },
+    {
+      "id": "TLS_NO_HTTP_REDIRECT",
+      "severity": "MEDIUM",
+      "category": "tls_transport",
+      "issue": "HTTP (port 80) returned status 200 without redirecting to HTTPS.",
+      "recommendation": "Configure a permanent 301/308 redirect from http:// to https://.",
+      "impactPoints": 3
+    },
+    {
+      "id": "HDR_XCTO_MISSING",
+      "severity": "MEDIUM",
+      "category": "http_headers",
+      "issue": "X-Content-Type-Options: nosniff header is missing.",
+      "recommendation": "Add 'X-Content-Type-Options: nosniff' to prevent MIME-type sniffing.",
+      "impactPoints": 3
+    },
+    {
+      "id": "GOV_SECURITY_TXT_MISSING",
+      "severity": "LOW",
+      "category": "security_governance",
+      "issue": "No /.well-known/security.txt vulnerability disclosure file found.",
+      "recommendation": "Publish an RFC 9116 compliant /.well-known/security.txt with security contact details.",
+      "impactPoints": 5
+    },
+    {
+      "id": "HDR_REFERRER_MISSING",
+      "severity": "LOW",
+      "category": "http_headers",
+      "issue": "Referrer-Policy header is missing.",
+      "recommendation": "Add 'Referrer-Policy: strict-origin-when-cross-origin'.",
+      "impactPoints": 3
+    },
+    {
+      "id": "HDR_CROSS_ORIGIN_MISSING",
+      "severity": "LOW",
+      "category": "http_headers",
+      "issue": "Cross-Origin-Opener-Policy (COOP) and Cross-Origin-Resource-Policy (CORP) are absent.",
+      "recommendation": "Add 'Cross-Origin-Opener-Policy: same-origin' and 'Cross-Origin-Resource-Policy: same-origin' where compatible.",
+      "impactPoints": 3
+    },
+    {
+      "id": "EMAIL_DMARC_NO_RUA",
+      "severity": "LOW",
+      "category": "email_auth",
+      "issue": "DMARC record does not configure aggregate reporting (rua=).",
+      "recommendation": "Add a rua=mailto:... reporting address to monitor authentication failures and spoofing attempts.",
+      "impactPoints": 2
+    },
+    {
+      "id": "HDR_PERMISSIONS_MISSING",
+      "severity": "LOW",
+      "category": "http_headers",
+      "issue": "Permissions-Policy header is not set.",
+      "recommendation": "Restrict unused browser APIs with a Permissions-Policy header (e.g. geolocation=(), camera=(), microphone=()).",
+      "impactPoints": 2
+    }
+  ],
+  "summary": "example.com scored 54/100 (Grade D, ELEVATED third-party risk) with 11 remediation item(s)."
+}

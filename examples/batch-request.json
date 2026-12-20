@@ -1,0 +1,8 @@
+{
+  "domains": [
+    "cloudflare.com",
+    "stripe.com",
+    "github.com",
+    "example.com"
+  ]
+}

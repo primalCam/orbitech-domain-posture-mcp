@@ -1,0 +1,298 @@
+{
+  "domain": "cloudflare.com",
+  "assessedAt": "2026-12-20T14:20:24.129Z",
+  "cached": false,
+  "passiveChecksOnly": true,
+  "overallScore": 95,
+  "grade": "A+",
+  "riskTier": "LOW",
+  "pillars": {
+    "emailAuth": {
+      "category": "email_auth",
+      "label": "Email Authentication & Anti-Spoofing",
+      "score": 23,
+      "maxScore": 25,
+      "percentage": 92
+    },
+    "tlsTransport": {
+      "category": "tls_transport",
+      "label": "TLS & Transport Security",
+      "score": 24,
+      "maxScore": 25,
+      "percentage": 96
+    },
+    "httpHeaders": {
+      "category": "http_headers",
+      "label": "HTTP Security Headers",
+      "score": 23,
+      "maxScore": 25,
+      "percentage": 92
+    },
+    "dnsInfrastructure": {
+      "category": "dns_infrastructure",
+      "label": "DNS Infrastructure & Hygiene",
+      "score": 15,
+      "maxScore": 15,
+      "percentage": 100
+    },
+    "securityGovernance": {
+      "category": "security_governance",
+      "label": "Security Governance & Public Hygiene",
+      "score": 10,
+      "maxScore": 10,
+      "percentage": 100
+    }
+  },
+  "details": {
+    "emailAuth": {
+      "domain": "cloudflare.com",
+      "mxPresent": true,
+      "nullMx": false,
+      "mailProvider": "Cloudflare Email Security",
+      "mxRecords": [
+        {
+          "priority": 5,
+          "exchange": "mxa-canary.global.inbound.cf-emailsecurity.net"
+        },
+        {
+          "priority": 5,
+          "exchange": "mxb-canary.global.inbound.cf-emailsecurity.net"
+        },
+        {
+          "priority": 10,
+          "exchange": "mxa.global.inbound.cf-emailsecurity.net"
+        },
+        {
+          "priority": 10,
+          "exchange": "mxb.global.inbound.cf-emailsecurity.net"
+        }
+      ],
+      "spf": {
+        "present": true,
+        "record": "v=spf1 ip4:199.15.212.0/22 ip4:173.245.48.0/20 include:_spf.google.com include:spf1.mcsv.net include:spf.mandrillapp.com include:mail.zendesk.com include:stspg-customer.com include:_spf.salesforce.com -all",
+        "allQualifier": "-all",
+        "lookupCount": 7,
+        "exceedsLookupLimit": false,
+        "multipleRecords": false
+      },
+      "dmarc": {
+        "present": true,
+        "record": "v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r; pct=100; rua=mailto:a1c47f179bc04efd8ee4dcd4d85dfc65@dmarc-reports.cloudflare.net,mailto:rua@cloudflare.com",
+        "policy": "reject",
+        "subdomainPolicy": "reject",
+        "pct": 100,
+        "hasRua": true,
+        "hasRuf": false
+      },
+      "dkim": {
+        "checkedSelectors": [
+          "default",
+          "google",
+          "selector1",
+          "selector2",
+          "k1",
+          "s1",
+          "s2",
+          "dkim",
+          "mail"
+        ],
+        "foundSelectors": [
+          "k1",
+          "s1"
+        ],
+        "present": true
+      },
+      "mtaSts": {
+        "txtPresent": true,
+        "txtRecord": "v=STSv1;id=1769609691387;",
+        "policyFetched": false,
+        "mode": null,
+        "maxAge": null
+      },
+      "bimi": {
+        "present": true,
+        "record": "v=BIMI1; l=https://www.cloudflare.com/cloudflare_1171114652.svg; a=https://www.cloudflare.com/cloudflare_1171114652.pem",
+        "hasLogo": true,
+        "hasAuthorityCert": true
+      }
+    },
+    "tlsTransport": {
+      "domain": "cloudflare.com",
+      "httpsReachable": true,
+      "httpToHttpsRedirect": true,
+      "httpStatus": 301,
+      "httpsStatus": 200,
+      "finalUrl": "https://www.cloudflare.com/",
+      "certificate": {
+        "reachable": true,
+        "authorized": true,
+        "authorizationError": null,
+        "protocol": "TLSv1.3",
+        "issuer": null,
+        "subject": "CN=cloudflare.com",
+        "subjectAltNames": [
+          "cloudflare.com"
+        ],
+        "validFrom": null,
+        "validTo": null,
+        "daysUntilExpiry": null,
+        "expired": false,
+        "expiringSoon": false,
+        "hostnameMatches": true,
+        "error": null
+      },
+      "hsts": {
+        "present": true,
+        "raw": "max-age=31536000; includeSubDomains",
+        "maxAge": 31536000,
+        "includeSubDomains": true,
+        "preload": false
+      }
+    },
+    "httpHeaders": {
+      "domain": "cloudflare.com",
+      "finalUrl": "https://www.cloudflare.com/",
+      "statusCode": 200,
+      "csp": {
+        "present": true,
+        "raw": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https: wss://*.qualified.com wss://*.registrar.cloudflare.com; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests",
+        "hasUnsafeInline": true,
+        "hasUnsafeEval": true,
+        "hasWildcardDefaultOrScript": false,
+        "hasFrameAncestors": true
+      },
+      "xFrameOptions": "SAMEORIGIN",
+      "xContentTypeOptions": "nosniff",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "permissionsPolicy": "geolocation=(), camera=(), microphone=()",
+      "coop": "unsafe-none",
+      "corp": "cross-origin",
+      "serverHeader": "cloudflare",
+      "xPoweredBy": null,
+      "leaksServerVersion": false
+    },
+    "dnsInfrastructure": {
+      "domain": "cloudflare.com",
+      "resolvedIps": [
+        "104.16.132.229",
+        "104.16.133.229",
+        "2606:4700::6810:84e5",
+        "2606:4700::6810:85e5"
+      ],
+      "caaPresent": true,
+      "caaRecords": [
+        {
+          "critical": 0,
+          "tag": "iodef",
+          "value": "mailto:tls-abuse@cloudflare.com"
+        },
+        {
+          "critical": 0,
+          "tag": "issue",
+          "value": "comodoca.com"
+        },
+        {
+          "critical": 0,
+          "tag": "issue",
+          "value": "digicert.com; cansignhttpexchanges=yes"
+        },
+        {
+          "critical": 0,
+          "tag": "issue",
+          "value": "letsencrypt.org"
+        },
+        {
+          "critical": 0,
+          "tag": "issue",
+          "value": "pki.goog; cansignhttpexchanges=yes"
+        },
+        {
+          "critical": 0,
+          "tag": "issue",
+          "value": "ssl.com"
+        },
+        {
+          "critical": 0,
+          "tag": "issuewild",
+          "value": "comodoca.com"
+        },
+        {
+          "critical": 0,
+          "tag": "issuewild",
+          "value": "digicert.com; cansignhttpexchanges=yes"
+        },
+        {
+          "critical": 0,
+          "tag": "issuewild",
+          "value": "letsencrypt.org"
+        },
+        {
+          "critical": 0,
+          "tag": "issuewild",
+          "value": "pki.goog; cansignhttpexchanges=yes"
+        },
+        {
+          "critical": 0,
+          "tag": "issuewild",
+          "value": "ssl.com"
+        }
+      ],
+      "dnssecEnabled": true,
+      "dnssecIndicator": "ds_or_ad_verified",
+      "nsRecords": [
+        "ns3.cloudflare.com",
+        "ns4.cloudflare.com",
+        "ns5.cloudflare.com",
+        "ns6.cloudflare.com",
+        "ns7.cloudflare.com"
+      ],
+      "nsRedundant": true,
+      "cnameTargets": [],
+      "suspiciousCnameIndicators": []
+    },
+    "securityGovernance": {
+      "domain": "cloudflare.com",
+      "securityTxt": {
+        "checked": true,
+        "present": true,
+        "url": "https://www.cloudflare.com/.well-known/security.txt",
+        "hasContact": true,
+        "hasExpires": false,
+        "expiresAt": null,
+        "isExpired": null
+      },
+      "robotsTxt": {
+        "checked": true,
+        "present": true,
+        "exposedSensitivePaths": [],
+        "sitemapDirectives": [
+          "https://www.cloudflare.com/sitemap.xml"
+        ]
+      },
+      "sitemap": {
+        "checked": true,
+        "available": true,
+        "url": "https://www.cloudflare.com/sitemap.xml"
+      }
+    }
+  },
+  "remediations": [
+    {
+      "id": "HDR_CSP_UNSAFE",
+      "severity": "MEDIUM",
+      "category": "http_headers",
+      "issue": "CSP allows 'unsafe-inline' or 'unsafe-eval', weakening XSS protection.",
+      "recommendation": "Remove 'unsafe-inline' and 'unsafe-eval' in favor of cryptographic nonces or hashes.",
+      "impactPoints": 2
+    },
+    {
+      "id": "EMAIL_MTA_STS_NOT_ENFORCED",
+      "severity": "LOW",
+      "category": "email_auth",
+      "issue": "MTA-STS is present but not in 'enforce' mode (mode=unknown).",
+      "recommendation": "Publish a valid https://mta-sts.<domain>/.well-known/mta-sts.txt policy with mode: enforce.",
+      "impactPoints": 2
+    }
+  ],
+  "summary": "cloudflare.com scored 95/100 (Grade A+, LOW third-party risk) with 2 remediation item(s)."
+}

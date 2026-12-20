@@ -1,0 +1,1246 @@
+{
+  "assessedAt": "2026-12-20T14:20:25.258Z",
+  "passiveChecksOnly": true,
+  "totalRequested": 4,
+  "succeeded": 4,
+  "failed": 0,
+  "averageScore": 78.3,
+  "riskBreakdown": {
+    "LOW": 2,
+    "MODERATE": 1,
+    "ELEVATED": 1,
+    "HIGH": 0
+  },
+  "results": [
+    {
+      "domain": "cloudflare.com",
+      "status": "ok",
+      "report": {
+        "domain": "cloudflare.com",
+        "assessedAt": "2026-12-20T14:20:24.129Z",
+        "cached": true,
+        "passiveChecksOnly": true,
+        "overallScore": 95,
+        "grade": "A+",
+        "riskTier": "LOW",
+        "pillars": {
+          "emailAuth": {
+            "category": "email_auth",
+            "label": "Email Authentication & Anti-Spoofing",
+            "score": 23,
+            "maxScore": 25,
+            "percentage": 92
+          },
+          "tlsTransport": {
+            "category": "tls_transport",
+            "label": "TLS & Transport Security",
+            "score": 24,
+            "maxScore": 25,
+            "percentage": 96
+          },
+          "httpHeaders": {
+            "category": "http_headers",
+            "label": "HTTP Security Headers",
+            "score": 23,
+            "maxScore": 25,
+            "percentage": 92
+          },
+          "dnsInfrastructure": {
+            "category": "dns_infrastructure",
+            "label": "DNS Infrastructure & Hygiene",
+            "score": 15,
+            "maxScore": 15,
+            "percentage": 100
+          },
+          "securityGovernance": {
+            "category": "security_governance",
+            "label": "Security Governance & Public Hygiene",
+            "score": 10,
+            "maxScore": 10,
+            "percentage": 100
+          }
+        },
+        "details": {
+          "emailAuth": {
+            "domain": "cloudflare.com",
+            "mxPresent": true,
+            "nullMx": false,
+            "mailProvider": "Cloudflare Email Security",
+            "mxRecords": [
+              {
+                "priority": 5,
+                "exchange": "mxa-canary.global.inbound.cf-emailsecurity.net"
+              },
+              {
+                "priority": 5,
+                "exchange": "mxb-canary.global.inbound.cf-emailsecurity.net"
+              },
+              {
+                "priority": 10,
+                "exchange": "mxa.global.inbound.cf-emailsecurity.net"
+              },
+              {
+                "priority": 10,
+                "exchange": "mxb.global.inbound.cf-emailsecurity.net"
+              }
+            ],
+            "spf": {
+              "present": true,
+              "record": "v=spf1 ip4:199.15.212.0/22 ip4:173.245.48.0/20 include:_spf.google.com include:spf1.mcsv.net include:spf.mandrillapp.com include:mail.zendesk.com include:stspg-customer.com include:_spf.salesforce.com -all",
+              "allQualifier": "-all",
+              "lookupCount": 7,
+              "exceedsLookupLimit": false,
+              "multipleRecords": false
+            },
+            "dmarc": {
+              "present": true,
+              "record": "v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r; pct=100; rua=mailto:a1c47f179bc04efd8ee4dcd4d85dfc65@dmarc-reports.cloudflare.net,mailto:rua@cloudflare.com",
+              "policy": "reject",
+              "subdomainPolicy": "reject",
+              "pct": 100,
+              "hasRua": true,
+              "hasRuf": false
+            },
+            "dkim": {
+              "checkedSelectors": [
+                "default",
+                "google",
+                "selector1",
+                "selector2",
+                "k1",
+                "s1",
+                "s2",
+                "dkim",
+                "mail"
+              ],
+              "foundSelectors": [
+                "k1",
+                "s1"
+              ],
+              "present": true
+            },
+            "mtaSts": {
+              "txtPresent": true,
+              "txtRecord": "v=STSv1;id=1769609691387;",
+              "policyFetched": false,
+              "mode": null,
+              "maxAge": null
+            },
+            "bimi": {
+              "present": true,
+              "record": "v=BIMI1; l=https://www.cloudflare.com/cloudflare_1171114652.svg; a=https://www.cloudflare.com/cloudflare_1171114652.pem",
+              "hasLogo": true,
+              "hasAuthorityCert": true
+            }
+          },
+          "tlsTransport": {
+            "domain": "cloudflare.com",
+            "httpsReachable": true,
+            "httpToHttpsRedirect": true,
+            "httpStatus": 301,
+            "httpsStatus": 200,
+            "finalUrl": "https://www.cloudflare.com/",
+            "certificate": {
+              "reachable": true,
+              "authorized": true,
+              "authorizationError": null,
+              "protocol": "TLSv1.3",
+              "issuer": null,
+              "subject": "CN=cloudflare.com",
+              "subjectAltNames": [
+                "cloudflare.com"
+              ],
+              "validFrom": null,
+              "validTo": null,
+              "daysUntilExpiry": null,
+              "expired": false,
+              "expiringSoon": false,
+              "hostnameMatches": true,
+              "error": null
+            },
+            "hsts": {
+              "present": true,
+              "raw": "max-age=31536000; includeSubDomains",
+              "maxAge": 31536000,
+              "includeSubDomains": true,
+              "preload": false
+            }
+          },
+          "httpHeaders": {
+            "domain": "cloudflare.com",
+            "finalUrl": "https://www.cloudflare.com/",
+            "statusCode": 200,
+            "csp": {
+              "present": true,
+              "raw": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https: wss://*.qualified.com wss://*.registrar.cloudflare.com; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests",
+              "hasUnsafeInline": true,
+              "hasUnsafeEval": true,
+              "hasWildcardDefaultOrScript": false,
+              "hasFrameAncestors": true
+            },
+            "xFrameOptions": "SAMEORIGIN",
+            "xContentTypeOptions": "nosniff",
+            "referrerPolicy": "strict-origin-when-cross-origin",
+            "permissionsPolicy": "geolocation=(), camera=(), microphone=()",
+            "coop": "unsafe-none",
+            "corp": "cross-origin",
+            "serverHeader": "cloudflare",
+            "xPoweredBy": null,
+            "leaksServerVersion": false
+          },
+          "dnsInfrastructure": {
+            "domain": "cloudflare.com",
+            "resolvedIps": [
+              "104.16.132.229",
+              "104.16.133.229",
+              "2606:4700::6810:84e5",
+              "2606:4700::6810:85e5"
+            ],
+            "caaPresent": true,
+            "caaRecords": [
+              {
+                "critical": 0,
+                "tag": "iodef",
+                "value": "mailto:tls-abuse@cloudflare.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "comodoca.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "digicert.com; cansignhttpexchanges=yes"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "letsencrypt.org"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "pki.goog; cansignhttpexchanges=yes"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "ssl.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issuewild",
+                "value": "comodoca.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issuewild",
+                "value": "digicert.com; cansignhttpexchanges=yes"
+              },
+              {
+                "critical": 0,
+                "tag": "issuewild",
+                "value": "letsencrypt.org"
+              },
+              {
+                "critical": 0,
+                "tag": "issuewild",
+                "value": "pki.goog; cansignhttpexchanges=yes"
+              },
+              {
+                "critical": 0,
+                "tag": "issuewild",
+                "value": "ssl.com"
+              }
+            ],
+            "dnssecEnabled": true,
+            "dnssecIndicator": "ds_or_ad_verified",
+            "nsRecords": [
+              "ns3.cloudflare.com",
+              "ns4.cloudflare.com",
+              "ns5.cloudflare.com",
+              "ns6.cloudflare.com",
+              "ns7.cloudflare.com"
+            ],
+            "nsRedundant": true,
+            "cnameTargets": [],
+            "suspiciousCnameIndicators": []
+          },
+          "securityGovernance": {
+            "domain": "cloudflare.com",
+            "securityTxt": {
+              "checked": true,
+              "present": true,
+              "url": "https://www.cloudflare.com/.well-known/security.txt",
+              "hasContact": true,
+              "hasExpires": false,
+              "expiresAt": null,
+              "isExpired": null
+            },
+            "robotsTxt": {
+              "checked": true,
+              "present": true,
+              "exposedSensitivePaths": [],
+              "sitemapDirectives": [
+                "https://www.cloudflare.com/sitemap.xml"
+              ]
+            },
+            "sitemap": {
+              "checked": true,
+              "available": true,
+              "url": "https://www.cloudflare.com/sitemap.xml"
+            }
+          }
+        },
+        "remediations": [
+          {
+            "id": "HDR_CSP_UNSAFE",
+            "severity": "MEDIUM",
+            "category": "http_headers",
+            "issue": "CSP allows 'unsafe-inline' or 'unsafe-eval', weakening XSS protection.",
+            "recommendation": "Remove 'unsafe-inline' and 'unsafe-eval' in favor of cryptographic nonces or hashes.",
+            "impactPoints": 2
+          },
+          {
+            "id": "EMAIL_MTA_STS_NOT_ENFORCED",
+            "severity": "LOW",
+            "category": "email_auth",
+            "issue": "MTA-STS is present but not in 'enforce' mode (mode=unknown).",
+            "recommendation": "Publish a valid https://mta-sts.<domain>/.well-known/mta-sts.txt policy with mode: enforce.",
+            "impactPoints": 2
+          }
+        ],
+        "summary": "cloudflare.com scored 95/100 (Grade A+, LOW third-party risk) with 2 remediation item(s)."
+      }
+    },
+    {
+      "domain": "stripe.com",
+      "status": "ok",
+      "report": {
+        "domain": "stripe.com",
+        "assessedAt": "2026-12-20T14:20:25.258Z",
+        "cached": false,
+        "passiveChecksOnly": true,
+        "overallScore": 85,
+        "grade": "A-",
+        "riskTier": "LOW",
+        "pillars": {
+          "emailAuth": {
+            "category": "email_auth",
+            "label": "Email Authentication & Anti-Spoofing",
+            "score": 19,
+            "maxScore": 25,
+            "percentage": 76
+          },
+          "tlsTransport": {
+            "category": "tls_transport",
+            "label": "TLS & Transport Security",
+            "score": 25,
+            "maxScore": 25,
+            "percentage": 100
+          },
+          "httpHeaders": {
+            "category": "http_headers",
+            "label": "HTTP Security Headers",
+            "score": 20,
+            "maxScore": 25,
+            "percentage": 80
+          },
+          "dnsInfrastructure": {
+            "category": "dns_infrastructure",
+            "label": "DNS Infrastructure & Hygiene",
+            "score": 11,
+            "maxScore": 15,
+            "percentage": 73
+          },
+          "securityGovernance": {
+            "category": "security_governance",
+            "label": "Security Governance & Public Hygiene",
+            "score": 10,
+            "maxScore": 10,
+            "percentage": 100
+          }
+        },
+        "details": {
+          "emailAuth": {
+            "domain": "stripe.com",
+            "mxPresent": true,
+            "nullMx": false,
+            "mailProvider": "Google Workspace",
+            "mxRecords": [
+              {
+                "priority": 10,
+                "exchange": "aspmx.l.google.com"
+              },
+              {
+                "priority": 20,
+                "exchange": "alt1.aspmx.l.google.com"
+              },
+              {
+                "priority": 20,
+                "exchange": "alt2.aspmx.l.google.com"
+              },
+              {
+                "priority": 30,
+                "exchange": "aspmx2.googlemail.com"
+              },
+              {
+                "priority": 30,
+                "exchange": "aspmx3.googlemail.com"
+              }
+            ],
+            "spf": {
+              "present": true,
+              "record": "v=spf1 ip4:198.2.180.60/32 ip4:13.111.2.227/32 include:spf1.stripe.com include:greenhouse-outbound-mail.stripe.com include:_spf.qualtrics.com ~all",
+              "allQualifier": "~all",
+              "lookupCount": 7,
+              "exceedsLookupLimit": false,
+              "multipleRecords": false
+            },
+            "dmarc": {
+              "present": true,
+              "record": "v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:dmarc-reports@stripe.com; ruf=mailto:dmarc-forensics@stripe.com;",
+              "policy": "reject",
+              "subdomainPolicy": null,
+              "pct": 100,
+              "hasRua": true,
+              "hasRuf": true
+            },
+            "dkim": {
+              "checkedSelectors": [
+                "default",
+                "google",
+                "selector1",
+                "selector2",
+                "k1",
+                "s1",
+                "s2",
+                "dkim",
+                "mail"
+              ],
+              "foundSelectors": [
+                "google",
+                "s1",
+                "s2"
+              ],
+              "present": true
+            },
+            "mtaSts": {
+              "txtPresent": false,
+              "txtRecord": null,
+              "policyFetched": false,
+              "mode": null,
+              "maxAge": null
+            },
+            "bimi": {
+              "present": false,
+              "record": null,
+              "hasLogo": false,
+              "hasAuthorityCert": false
+            }
+          },
+          "tlsTransport": {
+            "domain": "stripe.com",
+            "httpsReachable": true,
+            "httpToHttpsRedirect": true,
+            "httpStatus": 301,
+            "httpsStatus": 200,
+            "finalUrl": "https://stripe.com/",
+            "certificate": {
+              "reachable": true,
+              "authorized": true,
+              "authorizationError": null,
+              "protocol": "TLSv1.3",
+              "issuer": null,
+              "subject": "CN=stripe.com",
+              "subjectAltNames": [
+                "stripe.com"
+              ],
+              "validFrom": null,
+              "validTo": null,
+              "daysUntilExpiry": null,
+              "expired": false,
+              "expiringSoon": false,
+              "hostnameMatches": true,
+              "error": null
+            },
+            "hsts": {
+              "present": true,
+              "raw": "max-age=63072000; includeSubDomains; preload",
+              "maxAge": 63072000,
+              "includeSubDomains": true,
+              "preload": true
+            }
+          },
+          "httpHeaders": {
+            "domain": "stripe.com",
+            "finalUrl": "https://stripe.com/",
+            "statusCode": 200,
+            "csp": {
+              "present": true,
+              "raw": "base-uri 'none'; child-src 'none'; connect-src https://c.increment.com https://c.stripe.dev https://c.stripe.global https://c.stripe.partners blob: https://b.stripecdn.com https://errors.stripe.com https://ext.stripe.com https://r.stripe.com https://stripe-images.s3.us-west-1.amazonaws.com https://stripe.com 'self'; default-src 'none'; font-src https://b.stripecdn.com 'self'; form-action https://stripe.com 'self'; frame-ancestors https://app.contentful.com 'self'; frame-src https://b.stripecdn.com https://js.stripe.com https://support-conversations.stripe.com 'self'; img-src data: https://assets.ctfassets.net https://assets.stripeassets.com https://b.stripecdn.com https://images.ctfassets.net https://images.stripeassets.com 'self'; manifest-src 'none'; media-src https://assets.ctfassets.net https://assets.stripeassets.com https://b.stripecdn.com https://videos.ctfassets.net https://videos.stripeassets.com 'self'; object-src 'none'; script-src https://b.stripecdn.com https://js.stripe.com 'self' 'sha256-3aWvb9tRBjmz1OjR3n7mwiTm94+s4iki4mMZF82asmc=' 'sha256-5LtzXhT7UFn+GqP5pKEMGL08UNZsrzANHFEBW/mQHGw=' 'sha256-beLzNcen8LrazzSCRjAapoIMTgJI0osPWGNSX7aK6lc=' 'sha256-cCM0Z4lzGkzQnmbdVw+ouz0JRawyaKcZ4yiqzqYS7ek=' 'sha256-vTifGUJH6hJYTvstw4xJ4xfr/vE0ELkOV4GpCumyqfg=' 'sha256-KxhSaxKB5RFTQsqfRwp+zG7iLjvMrTAySqnSvWlqct0=' 'sha256-tMuJ8c00j54yuxogrdIJeGhNVB350dc56i969XRz/Mc=' 'sha256-aEFSvCaVnb2wNwuO3IzA8J44RdTKt6vms9beA7BcCYg=' 'sha256-0SWEc2BfR2o77i2vUiNNIrFKQkjc2Ujsr2hlfZ6oUek=' 'sha256-++XO0UzhS9XkPcAXD939+/NfpH8YUO8EoIgEQerdgxY=' 'report-sample'; style-src https://b.stripecdn.com 'self' 'unsafe-inline'; worker-src https://b.stripecdn.com 'self'; upgrade-insecure-requests; report-uri https://q.stripe.com/csp-violation?q=2psVO6j9i-CEtiPHK6Gtd_9lG93eMSCpJZFN_5mYWw4lGbf5-UYzSogAFjRguV8%3D; report-to csp",
+              "hasUnsafeInline": true,
+              "hasUnsafeEval": false,
+              "hasWildcardDefaultOrScript": false,
+              "hasFrameAncestors": true
+            },
+            "xFrameOptions": "SAMEORIGIN",
+            "xContentTypeOptions": "nosniff",
+            "referrerPolicy": "no-referrer-when-downgrade",
+            "permissionsPolicy": null,
+            "coop": "same-origin-allow-popups; report-to=\"wsp_coop\"",
+            "corp": null,
+            "serverHeader": "nginx",
+            "xPoweredBy": null,
+            "leaksServerVersion": false
+          },
+          "dnsInfrastructure": {
+            "domain": "stripe.com",
+            "resolvedIps": [
+              "198.202.176.41",
+              "198.137.150.41"
+            ],
+            "caaPresent": true,
+            "caaRecords": [
+              {
+                "critical": 0,
+                "tag": "iodef",
+                "value": "mailto:caa-violations@stripe.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "amazon.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "digicert.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "visa.com"
+              }
+            ],
+            "dnssecEnabled": false,
+            "dnssecIndicator": "none",
+            "nsRecords": [
+              "ns-1087.awsdns-07.org",
+              "ns-1882.awsdns-43.co.uk",
+              "ns-423.awsdns-52.com",
+              "ns-705.awsdns-24.net"
+            ],
+            "nsRedundant": true,
+            "cnameTargets": [
+              "stripe.com"
+            ],
+            "suspiciousCnameIndicators": []
+          },
+          "securityGovernance": {
+            "domain": "stripe.com",
+            "securityTxt": {
+              "checked": true,
+              "present": true,
+              "url": "https://stripe.com/.well-known/security.txt",
+              "hasContact": true,
+              "hasExpires": true,
+              "expiresAt": "2026-12-31T23:59:00.000Z",
+              "isExpired": false
+            },
+            "robotsTxt": {
+              "checked": true,
+              "present": true,
+              "exposedSensitivePaths": [],
+              "sitemapDirectives": [
+                "https://stripe.com/sitemap/sitemap.xml"
+              ]
+            },
+            "sitemap": {
+              "checked": true,
+              "available": true,
+              "url": "https://stripe.com/sitemap/sitemap.xml"
+            }
+          }
+        },
+        "remediations": [
+          {
+            "id": "HDR_CSP_UNSAFE",
+            "severity": "MEDIUM",
+            "category": "http_headers",
+            "issue": "CSP allows 'unsafe-inline' or 'unsafe-eval', weakening XSS protection.",
+            "recommendation": "Remove 'unsafe-inline' and 'unsafe-eval' in favor of cryptographic nonces or hashes.",
+            "impactPoints": 2
+          },
+          {
+            "id": "DNS_DNSSEC_DISABLED",
+            "severity": "LOW",
+            "category": "dns_infrastructure",
+            "issue": "DNSSEC does not appear to be enabled for this domain.",
+            "recommendation": "Enable DNSSEC signing at the authoritative DNS provider and publish DS records at the registrar.",
+            "impactPoints": 4
+          },
+          {
+            "id": "EMAIL_MTA_STS_MISSING",
+            "severity": "LOW",
+            "category": "email_auth",
+            "issue": "MTA-STS is not configured to enforce TLS for inbound SMTP.",
+            "recommendation": "Publish _mta-sts.<domain> TXT and host /.well-known/mta-sts.txt to prevent SMTP downgrade attacks.",
+            "impactPoints": 3
+          },
+          {
+            "id": "EMAIL_SPF_SOFTFAIL",
+            "severity": "LOW",
+            "category": "email_auth",
+            "issue": "SPF uses softfail ('~all') instead of strict hardfail ('-all').",
+            "recommendation": "Tighten SPF policy from '~all' to '-all' once all legitimate mail senders are verified.",
+            "impactPoints": 2
+          },
+          {
+            "id": "HDR_PERMISSIONS_MISSING",
+            "severity": "LOW",
+            "category": "http_headers",
+            "issue": "Permissions-Policy header is not set.",
+            "recommendation": "Restrict unused browser APIs with a Permissions-Policy header (e.g. geolocation=(), camera=(), microphone=()).",
+            "impactPoints": 2
+          }
+        ],
+        "summary": "stripe.com scored 85/100 (Grade A-, LOW third-party risk) with 5 remediation item(s)."
+      }
+    },
+    {
+      "domain": "github.com",
+      "status": "ok",
+      "report": {
+        "domain": "github.com",
+        "assessedAt": "2026-12-20T14:20:24.816Z",
+        "cached": false,
+        "passiveChecksOnly": true,
+        "overallScore": 79,
+        "grade": "B",
+        "riskTier": "MODERATE",
+        "pillars": {
+          "emailAuth": {
+            "category": "email_auth",
+            "label": "Email Authentication & Anti-Spoofing",
+            "score": 17,
+            "maxScore": 25,
+            "percentage": 68
+          },
+          "tlsTransport": {
+            "category": "tls_transport",
+            "label": "TLS & Transport Security",
+            "score": 25,
+            "maxScore": 25,
+            "percentage": 100
+          },
+          "httpHeaders": {
+            "category": "http_headers",
+            "label": "HTTP Security Headers",
+            "score": 18,
+            "maxScore": 25,
+            "percentage": 72
+          },
+          "dnsInfrastructure": {
+            "category": "dns_infrastructure",
+            "label": "DNS Infrastructure & Hygiene",
+            "score": 11,
+            "maxScore": 15,
+            "percentage": 73
+          },
+          "securityGovernance": {
+            "category": "security_governance",
+            "label": "Security Governance & Public Hygiene",
+            "score": 8,
+            "maxScore": 10,
+            "percentage": 80
+          }
+        },
+        "details": {
+          "emailAuth": {
+            "domain": "github.com",
+            "mxPresent": true,
+            "nullMx": false,
+            "mailProvider": "Microsoft 365",
+            "mxRecords": [
+              {
+                "priority": 0,
+                "exchange": "github-com.mail.protection.outlook.com"
+              }
+            ],
+            "spf": {
+              "present": true,
+              "record": "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+              "allQualifier": "~all",
+              "lookupCount": 10,
+              "exceedsLookupLimit": false,
+              "multipleRecords": false
+            },
+            "dmarc": {
+              "present": true,
+              "record": "v=DMARC1; p=quarantine; sp=reject; pct=100; rua=mailto:dmarc@github.com; ruf=mailto:dmarc@github.com; fo=1",
+              "policy": "quarantine",
+              "subdomainPolicy": "reject",
+              "pct": 100,
+              "hasRua": true,
+              "hasRuf": true
+            },
+            "dkim": {
+              "checkedSelectors": [
+                "default",
+                "google",
+                "selector1",
+                "selector2",
+                "k1",
+                "s1",
+                "s2",
+                "dkim",
+                "mail"
+              ],
+              "foundSelectors": [
+                "google",
+                "selector1",
+                "k1",
+                "s1",
+                "s2"
+              ],
+              "present": true
+            },
+            "mtaSts": {
+              "txtPresent": false,
+              "txtRecord": null,
+              "policyFetched": false,
+              "mode": null,
+              "maxAge": null
+            },
+            "bimi": {
+              "present": false,
+              "record": null,
+              "hasLogo": false,
+              "hasAuthorityCert": false
+            }
+          },
+          "tlsTransport": {
+            "domain": "github.com",
+            "httpsReachable": true,
+            "httpToHttpsRedirect": true,
+            "httpStatus": 301,
+            "httpsStatus": 200,
+            "finalUrl": "https://github.com/",
+            "certificate": {
+              "reachable": true,
+              "authorized": true,
+              "authorizationError": null,
+              "protocol": "TLSv1.3",
+              "issuer": null,
+              "subject": "CN=github.com",
+              "subjectAltNames": [
+                "github.com"
+              ],
+              "validFrom": null,
+              "validTo": null,
+              "daysUntilExpiry": null,
+              "expired": false,
+              "expiringSoon": false,
+              "hostnameMatches": true,
+              "error": null
+            },
+            "hsts": {
+              "present": true,
+              "raw": "max-age=31536000; includeSubdomains; preload",
+              "maxAge": 31536000,
+              "includeSubDomains": true,
+              "preload": true
+            }
+          },
+          "httpHeaders": {
+            "domain": "github.com",
+            "finalUrl": "https://github.com/",
+            "statusCode": 200,
+            "csp": {
+              "present": true,
+              "raw": "default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net productionresultssa30.blob.core.windows.net productionresultssa31.blob.core.windows.net productionresultssa32.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://*.wps.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com wss://production-copilot-host-centralus.webpubsub.azure.com wss://production-copilot-host-centralus-02.webpubsub.azure.com wss://production-copilot-host-westus.webpubsub.azure.com wss://production-copilot-host-westus3.webpubsub.azure.com wss://production-copilot-host-eastasia.webpubsub.azure.com wss://production-copilot-host-austriaeast.webpubsub.azure.com api.github.com/cmc_internal/api/ edge.fullstory.com rs.fullstory.com browser.events.data.microsoft.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com www.youtube-nocookie.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com *.googleusercontent.com objects-origin.githubusercontent.com *.githubusercontent.com images.ctfassets.net/8aevphvgewt8/; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com assets.ctfassets.net/8aevphvgewt8/ videos.ctfassets.net/8aevphvgewt8/; script-src github.githubassets.com 'sha256-j5P+5/dgEXruf2TAptZ9PfZnp+oyJn16ilOjeTBeeig='; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
+              "hasUnsafeInline": true,
+              "hasUnsafeEval": false,
+              "hasWildcardDefaultOrScript": false,
+              "hasFrameAncestors": true
+            },
+            "xFrameOptions": "deny",
+            "xContentTypeOptions": "nosniff",
+            "referrerPolicy": "origin-when-cross-origin, strict-origin-when-cross-origin",
+            "permissionsPolicy": null,
+            "coop": null,
+            "corp": null,
+            "serverHeader": "github.com",
+            "xPoweredBy": null,
+            "leaksServerVersion": false
+          },
+          "dnsInfrastructure": {
+            "domain": "github.com",
+            "resolvedIps": [
+              "140.82.114.4"
+            ],
+            "caaPresent": true,
+            "caaRecords": [
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "digicert.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "globalsign.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "letsencrypt.org"
+              },
+              {
+                "critical": 0,
+                "tag": "issue",
+                "value": "sectigo.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issuewild",
+                "value": "digicert.com"
+              },
+              {
+                "critical": 0,
+                "tag": "issuewild",
+                "value": "letsencrypt.org"
+              },
+              {
+                "critical": 0,
+                "tag": "issuewild",
+                "value": "sectigo.com"
+              }
+            ],
+            "dnssecEnabled": false,
+            "dnssecIndicator": "none",
+            "nsRecords": [
+              "dns1.p08.nsone.net",
+              "dns2.p08.nsone.net",
+              "dns3.p08.nsone.net",
+              "dns4.p08.nsone.net",
+              "ns-1283.awsdns-32.org",
+              "ns-1707.awsdns-21.co.uk",
+              "ns-421.awsdns-52.com",
+              "ns-520.awsdns-01.net"
+            ],
+            "nsRedundant": true,
+            "cnameTargets": [
+              "github.com"
+            ],
+            "suspiciousCnameIndicators": []
+          },
+          "securityGovernance": {
+            "domain": "github.com",
+            "securityTxt": {
+              "checked": true,
+              "present": true,
+              "url": "https://github.com/.well-known/security.txt",
+              "hasContact": true,
+              "hasExpires": true,
+              "expiresAt": "2027-01-19T14:20:24z",
+              "isExpired": false
+            },
+            "robotsTxt": {
+              "checked": true,
+              "present": true,
+              "exposedSensitivePaths": [
+                "/.git/"
+              ],
+              "sitemapDirectives": [
+                "https://github.com/sitemap_marketing.xml"
+              ]
+            },
+            "sitemap": {
+              "checked": true,
+              "available": true,
+              "url": "https://github.com/sitemap_marketing.xml"
+            }
+          }
+        },
+        "remediations": [
+          {
+            "id": "HDR_CSP_UNSAFE",
+            "severity": "MEDIUM",
+            "category": "http_headers",
+            "issue": "CSP allows 'unsafe-inline' or 'unsafe-eval', weakening XSS protection.",
+            "recommendation": "Remove 'unsafe-inline' and 'unsafe-eval' in favor of cryptographic nonces or hashes.",
+            "impactPoints": 2
+          },
+          {
+            "id": "DNS_DNSSEC_DISABLED",
+            "severity": "LOW",
+            "category": "dns_infrastructure",
+            "issue": "DNSSEC does not appear to be enabled for this domain.",
+            "recommendation": "Enable DNSSEC signing at the authoritative DNS provider and publish DS records at the registrar.",
+            "impactPoints": 4
+          },
+          {
+            "id": "EMAIL_MTA_STS_MISSING",
+            "severity": "LOW",
+            "category": "email_auth",
+            "issue": "MTA-STS is not configured to enforce TLS for inbound SMTP.",
+            "recommendation": "Publish _mta-sts.<domain> TXT and host /.well-known/mta-sts.txt to prevent SMTP downgrade attacks.",
+            "impactPoints": 3
+          },
+          {
+            "id": "HDR_CROSS_ORIGIN_MISSING",
+            "severity": "LOW",
+            "category": "http_headers",
+            "issue": "Cross-Origin-Opener-Policy (COOP) and Cross-Origin-Resource-Policy (CORP) are absent.",
+            "recommendation": "Add 'Cross-Origin-Opener-Policy: same-origin' and 'Cross-Origin-Resource-Policy: same-origin' where compatible.",
+            "impactPoints": 3
+          },
+          {
+            "id": "EMAIL_SPF_SOFTFAIL",
+            "severity": "LOW",
+            "category": "email_auth",
+            "issue": "SPF uses softfail ('~all') instead of strict hardfail ('-all').",
+            "recommendation": "Tighten SPF policy from '~all' to '-all' once all legitimate mail senders are verified.",
+            "impactPoints": 2
+          },
+          {
+            "id": "EMAIL_DMARC_QUARANTINE",
+            "severity": "LOW",
+            "category": "email_auth",
+            "issue": "DMARC policy is 'quarantine' rather than full enforcement ('reject').",
+            "recommendation": "Upgrade DMARC policy from p=quarantine to p=reject after verifying alignment reports.",
+            "impactPoints": 2
+          },
+          {
+            "id": "HDR_PERMISSIONS_MISSING",
+            "severity": "LOW",
+            "category": "http_headers",
+            "issue": "Permissions-Policy header is not set.",
+            "recommendation": "Restrict unused browser APIs with a Permissions-Policy header (e.g. geolocation=(), camera=(), microphone=()).",
+            "impactPoints": 2
+          },
+          {
+            "id": "GOV_ROBOTS_SENSITIVE_PATHS",
+            "severity": "LOW",
+            "category": "security_governance",
+            "issue": "robots.txt publicly lists potentially sensitive path(s): /.git/.",
+            "recommendation": "Avoid enumerating sensitive admin/internal paths in robots.txt; enforce authentication and network controls instead.",
+            "impactPoints": 2
+          }
+        ],
+        "summary": "github.com scored 79/100 (Grade B, MODERATE third-party risk) with 8 remediation item(s)."
+      }
+    },
+    {
+      "domain": "example.com",
+      "status": "ok",
+      "report": {
+        "domain": "example.com",
+        "assessedAt": "2026-12-20T14:20:24.234Z",
+        "cached": true,
+        "passiveChecksOnly": true,
+        "overallScore": 54,
+        "grade": "D",
+        "riskTier": "ELEVATED",
+        "pillars": {
+          "emailAuth": {
+            "category": "email_auth",
+            "label": "Email Authentication & Anti-Spoofing",
+            "score": 23,
+            "maxScore": 25,
+            "percentage": 92
+          },
+          "tlsTransport": {
+            "category": "tls_transport",
+            "label": "TLS & Transport Security",
+            "score": 17,
+            "maxScore": 25,
+            "percentage": 68
+          },
+          "httpHeaders": {
+            "category": "http_headers",
+            "label": "HTTP Security Headers",
+            "score": 2,
+            "maxScore": 25,
+            "percentage": 8
+          },
+          "dnsInfrastructure": {
+            "category": "dns_infrastructure",
+            "label": "DNS Infrastructure & Hygiene",
+            "score": 10,
+            "maxScore": 15,
+            "percentage": 67
+          },
+          "securityGovernance": {
+            "category": "security_governance",
+            "label": "Security Governance & Public Hygiene",
+            "score": 2,
+            "maxScore": 10,
+            "percentage": 20
+          }
+        },
+        "details": {
+          "emailAuth": {
+            "domain": "example.com",
+            "mxPresent": false,
+            "nullMx": true,
+            "mailProvider": "null_mx",
+            "mxRecords": [
+              {
+                "priority": 0,
+                "exchange": ""
+              }
+            ],
+            "spf": {
+              "present": true,
+              "record": "v=spf1 -all",
+              "allQualifier": "-all",
+              "lookupCount": 0,
+              "exceedsLookupLimit": false,
+              "multipleRecords": false
+            },
+            "dmarc": {
+              "present": true,
+              "record": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+              "policy": "reject",
+              "subdomainPolicy": "reject",
+              "pct": 100,
+              "hasRua": false,
+              "hasRuf": false
+            },
+            "dkim": {
+              "checkedSelectors": [
+                "default",
+                "google",
+                "selector1",
+                "selector2",
+                "k1",
+                "s1",
+                "s2",
+                "dkim",
+                "mail"
+              ],
+              "foundSelectors": [
+                "default",
+                "google",
+                "selector1",
+                "selector2",
+                "k1",
+                "s1",
+                "s2",
+                "dkim",
+                "mail"
+              ],
+              "present": true
+            },
+            "mtaSts": {
+              "txtPresent": false,
+              "txtRecord": null,
+              "policyFetched": false,
+              "mode": null,
+              "maxAge": null
+            },
+            "bimi": {
+              "present": false,
+              "record": null,
+              "hasLogo": false,
+              "hasAuthorityCert": false
+            }
+          },
+          "tlsTransport": {
+            "domain": "example.com",
+            "httpsReachable": true,
+            "httpToHttpsRedirect": false,
+            "httpStatus": 200,
+            "httpsStatus": 200,
+            "finalUrl": "https://example.com/",
+            "certificate": {
+              "reachable": true,
+              "authorized": true,
+              "authorizationError": null,
+              "protocol": "TLSv1.3",
+              "issuer": null,
+              "subject": "CN=example.com",
+              "subjectAltNames": [
+                "example.com"
+              ],
+              "validFrom": null,
+              "validTo": null,
+              "daysUntilExpiry": null,
+              "expired": false,
+              "expiringSoon": false,
+              "hostnameMatches": true,
+              "error": null
+            },
+            "hsts": {
+              "present": false,
+              "raw": null,
+              "maxAge": null,
+              "includeSubDomains": false,
+              "preload": false
+            }
+          },
+          "httpHeaders": {
+            "domain": "example.com",
+            "finalUrl": "https://example.com/",
+            "statusCode": 200,
+            "csp": {
+              "present": false,
+              "raw": null,
+              "hasUnsafeInline": false,
+              "hasUnsafeEval": false,
+              "hasWildcardDefaultOrScript": false,
+              "hasFrameAncestors": false
+            },
+            "xFrameOptions": null,
+            "xContentTypeOptions": null,
+            "referrerPolicy": null,
+            "permissionsPolicy": null,
+            "coop": null,
+            "corp": null,
+            "serverHeader": "cloudflare",
+            "xPoweredBy": null,
+            "leaksServerVersion": false
+          },
+          "dnsInfrastructure": {
+            "domain": "example.com",
+            "resolvedIps": [
+              "104.20.23.154",
+              "172.66.147.243",
+              "2606:4700:10::ac42:93f3",
+              "2606:4700:10::6814:179a"
+            ],
+            "caaPresent": false,
+            "caaRecords": [],
+            "dnssecEnabled": true,
+            "dnssecIndicator": "ds_or_ad_verified",
+            "nsRecords": [
+              "hera.ns.cloudflare.com",
+              "elliott.ns.cloudflare.com"
+            ],
+            "nsRedundant": true,
+            "cnameTargets": [],
+            "suspiciousCnameIndicators": []
+          },
+          "securityGovernance": {
+            "domain": "example.com",
+            "securityTxt": {
+              "checked": true,
+              "present": false,
+              "url": null,
+              "hasContact": false,
+              "hasExpires": false,
+              "expiresAt": null,
+              "isExpired": null
+            },
+            "robotsTxt": {
+              "checked": true,
+              "present": false,
+              "exposedSensitivePaths": [],
+              "sitemapDirectives": []
+            },
+            "sitemap": {
+              "checked": true,
+              "available": false,
+              "url": null
+            }
+          }
+        },
+        "remediations": [
+          {
+            "id": "HDR_CSP_MISSING",
+            "severity": "HIGH",
+            "category": "http_headers",
+            "issue": "Content-Security-Policy (CSP) header is missing.",
+            "recommendation": "Deploy a Content-Security-Policy restricting script-src, default-src, and frame-ancestors.",
+            "impactPoints": 8
+          },
+          {
+            "id": "TLS_HSTS_MISSING",
+            "severity": "MEDIUM",
+            "category": "tls_transport",
+            "issue": "Strict-Transport-Security (HSTS) header is missing.",
+            "recommendation": "Add 'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload' on HTTPS responses.",
+            "impactPoints": 5
+          },
+          {
+            "id": "DNS_CAA_MISSING",
+            "severity": "MEDIUM",
+            "category": "dns_infrastructure",
+            "issue": "No DNS CAA (Certificate Authority Authorization) records published.",
+            "recommendation": "Publish CAA records restricting which Certificate Authorities may issue TLS certificates for this domain.",
+            "impactPoints": 5
+          },
+          {
+            "id": "HDR_CLICKJACKING_MISSING",
+            "severity": "MEDIUM",
+            "category": "http_headers",
+            "issue": "Neither X-Frame-Options (DENY/SAMEORIGIN) nor CSP frame-ancestors is set.",
+            "recommendation": "Set 'X-Frame-Options: DENY' (or SAMEORIGIN) and CSP 'frame-ancestors' to prevent clickjacking.",
+            "impactPoints": 4
+          },
+          {
+            "id": "TLS_NO_HTTP_REDIRECT",
+            "severity": "MEDIUM",
+            "category": "tls_transport",
+            "issue": "HTTP (port 80) returned status 200 without redirecting to HTTPS.",
+            "recommendation": "Configure a permanent 301/308 redirect from http:// to https://.",
+            "impactPoints": 3
+          },
+          {
+            "id": "HDR_XCTO_MISSING",
+            "severity": "MEDIUM",
+            "category": "http_headers",
+            "issue": "X-Content-Type-Options: nosniff header is missing.",
+            "recommendation": "Add 'X-Content-Type-Options: nosniff' to prevent MIME-type sniffing.",
+            "impactPoints": 3
+          },
+          {
+            "id": "GOV_SECURITY_TXT_MISSING",
+            "severity": "LOW",
+            "category": "security_governance",
+            "issue": "No /.well-known/security.txt vulnerability disclosure file found.",
+            "recommendation": "Publish an RFC 9116 compliant /.well-known/security.txt with security contact details.",
+            "impactPoints": 5
+          },
+          {
+            "id": "HDR_REFERRER_MISSING",
+            "severity": "LOW",
+            "category": "http_headers",
+            "issue": "Referrer-Policy header is missing.",
+            "recommendation": "Add 'Referrer-Policy: strict-origin-when-cross-origin'.",
+            "impactPoints": 3
+          },
+          {
+            "id": "HDR_CROSS_ORIGIN_MISSING",
+            "severity": "LOW",
+            "category": "http_headers",
+            "issue": "Cross-Origin-Opener-Policy (COOP) and Cross-Origin-Resource-Policy (CORP) are absent.",
+            "recommendation": "Add 'Cross-Origin-Opener-Policy: same-origin' and 'Cross-Origin-Resource-Policy: same-origin' where compatible.",
+            "impactPoints": 3
+          },
+          {
+            "id": "EMAIL_DMARC_NO_RUA",
+            "severity": "LOW",
+            "category": "email_auth",
+            "issue": "DMARC record does not configure aggregate reporting (rua=).",
+            "recommendation": "Add a rua=mailto:... reporting address to monitor authentication failures and spoofing attempts.",
+            "impactPoints": 2
+          },
+          {
+            "id": "HDR_PERMISSIONS_MISSING",
+            "severity": "LOW",
+            "category": "http_headers",
+            "issue": "Permissions-Policy header is not set.",
+            "recommendation": "Restrict unused browser APIs with a Permissions-Policy header (e.g. geolocation=(), camera=(), microphone=()).",
+            "impactPoints": 2
+          }
+        ],
+        "summary": "example.com scored 54/100 (Grade D, ELEVATED third-party risk) with 11 remediation item(s)."
+      }
+    }
+  ]
+}

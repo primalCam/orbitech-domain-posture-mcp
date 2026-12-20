@@ -1,0 +1,4 @@
+{
+  "error": "SsrfBlockedError",
+  "message": "IP address literals are not allowed; provide a public domain name"
+}

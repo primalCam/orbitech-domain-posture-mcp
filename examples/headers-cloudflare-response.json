@@ -1,0 +1,88 @@
+{
+  "domain": "cloudflare.com",
+  "assessedAt": "2026-12-20T14:20:24.334Z",
+  "cached": false,
+  "passiveChecksOnly": true,
+  "score": 47,
+  "maxScore": 50,
+  "percentage": 94,
+  "tlsScore": {
+    "category": "tls_transport",
+    "label": "TLS & Transport Security",
+    "score": 24,
+    "maxScore": 25,
+    "percentage": 96
+  },
+  "headersScore": {
+    "category": "http_headers",
+    "label": "HTTP Security Headers",
+    "score": 23,
+    "maxScore": 25,
+    "percentage": 92
+  },
+  "tls": {
+    "domain": "cloudflare.com",
+    "httpsReachable": true,
+    "httpToHttpsRedirect": true,
+    "httpStatus": 301,
+    "httpsStatus": 200,
+    "finalUrl": "https://www.cloudflare.com/",
+    "certificate": {
+      "reachable": true,
+      "authorized": true,
+      "authorizationError": null,
+      "protocol": "TLSv1.3",
+      "issuer": null,
+      "subject": "CN=cloudflare.com",
+      "subjectAltNames": [
+        "cloudflare.com"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "daysUntilExpiry": null,
+      "expired": false,
+      "expiringSoon": false,
+      "hostnameMatches": true,
+      "error": null
+    },
+    "hsts": {
+      "present": true,
+      "raw": "max-age=31536000; includeSubDomains",
+      "maxAge": 31536000,
+      "includeSubDomains": true,
+      "preload": false
+    }
+  },
+  "headers": {
+    "domain": "cloudflare.com",
+    "finalUrl": "https://www.cloudflare.com/",
+    "statusCode": 200,
+    "csp": {
+      "present": true,
+      "raw": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https: wss://*.qualified.com wss://*.registrar.cloudflare.com; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests",
+      "hasUnsafeInline": true,
+      "hasUnsafeEval": true,
+      "hasWildcardDefaultOrScript": false,
+      "hasFrameAncestors": true
+    },
+    "xFrameOptions": "SAMEORIGIN",
+    "xContentTypeOptions": "nosniff",
+    "referrerPolicy": "strict-origin-when-cross-origin",
+    "permissionsPolicy": "geolocation=(), camera=(), microphone=()",
+    "coop": "unsafe-none",
+    "corp": "cross-origin",
+    "serverHeader": "cloudflare",
+    "xPoweredBy": null,
+    "leaksServerVersion": false
+  },
+  "remediations": [
+    {
+      "id": "HDR_CSP_UNSAFE",
+      "severity": "MEDIUM",
+      "category": "http_headers",
+      "issue": "CSP allows 'unsafe-inline' or 'unsafe-eval', weakening XSS protection.",
+      "recommendation": "Remove 'unsafe-inline' and 'unsafe-eval' in favor of cryptographic nonces or hashes.",
+      "impactPoints": 2
+    }
+  ]
+}
