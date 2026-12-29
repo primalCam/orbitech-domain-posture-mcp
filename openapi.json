@@ -3,7 +3,7 @@
   "info": {
     "title": "Orbitech DomainPosture — Vendor Domain Email, DNSSEC & TLS Security API",
     "version": "1.0.0",
-    "description": "Passive, read-only 5-pillar third-party vendor domain security posture auditor: Email Auth (SPF, DKIM, DMARC, BIMI, MTA-STS), TLS Transport, HTTP Security Headers (HSTS, CSP, XFO), DNS Infrastructure (DNSSEC, CAA, dangling CNAMEs), and RFC 9116 security.txt. Strict SSRF guards. Paid-only (zero freebies).",
+    "description": "Passive, read-only 5-pillar third-party vendor domain security posture auditor: Email Auth (SPF, DKIM, DMARC, BIMI, MTA-STS), TLS Transport, HTTP Security Headers (HSTS, CSP, XFO), DNS Infrastructure (DNSSEC, CAA, dangling CNAMEs), and RFC 9116 security.txt. Strict SSRF guards. Paid-only (zero freebies). DKIM is checked against a list of known selectors, so a custom selector may be missed. An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check.",
     "contact": {
       "name": "Orbitech LLC",
       "url": "https://orbitechllc.com"
@@ -67,8 +67,12 @@
           },
           "402": {
             "description": "Payment required."
+          },
+          "503": {
+            "description": "An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check."
           }
-        }
+        },
+        "description": "DKIM is checked against a list of known selectors, so a custom selector may be missed."
       }
     },
     "/v1/domain-posture/email-auth": {
@@ -100,8 +104,12 @@
           },
           "402": {
             "description": "Payment required."
+          },
+          "503": {
+            "description": "An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check."
           }
-        }
+        },
+        "description": "DKIM is checked against a list of known selectors, so a custom selector may be missed."
       }
     },
     "/v1/domain-posture/headers": {
@@ -133,6 +141,9 @@
           },
           "402": {
             "description": "Payment required."
+          },
+          "503": {
+            "description": "An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check."
           }
         }
       }
@@ -140,7 +151,7 @@
     "/v1/domain-posture/batch": {
       "post": {
         "operationId": "assessBatch",
-        "summary": "Batch-triage 1 to 10 vendor domains in parallel (1 credit per domain)",
+        "summary": "Triage vendor domains in a batch response: exactly 1 domain per request (1 credit per domain)",
         "requestBody": {
           "required": true,
           "content": {
@@ -157,11 +168,11 @@
                       "type": "string"
                     },
                     "minItems": 1,
-                    "maxItems": 10,
+                    "maxItems": 1,
                     "example": [
-                      "cloudflare.com",
-                      "stripe.com"
-                    ]
+                      "cloudflare.com"
+                    ],
+                    "description": "Exactly 1 domain per request."
                   }
                 }
               }
@@ -174,8 +185,15 @@
           },
           "402": {
             "description": "Payment required."
+          },
+          "503": {
+            "description": "An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check."
+          },
+          "400": {
+            "description": "Invalid request or batch_too_large: exactly 1 domain per batch request."
           }
-        }
+        },
+        "description": "Accepts exactly 1 domain per request. To check several domains, send one request per domain. DKIM is checked against a list of known selectors, so a custom selector may be missed."
       }
     }
   }

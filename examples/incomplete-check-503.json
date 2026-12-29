@@ -1,0 +1,19 @@
+{
+  "error": "incomplete_check",
+  "code": "incomplete_check",
+  "status": "incomplete",
+  "incomplete": true,
+  "domain": "cloudflare.com",
+  "overallScore": null,
+  "score": null,
+  "grade": null,
+  "riskTier": null,
+  "cached": false,
+  "incompleteChecks": [
+    {
+      "check": "dns_address",
+      "reason": "lookup_failed"
+    }
+  ],
+  "message": "The check did not complete because an outbound request limit was reached or a lookup failed. No score or grade is available."
+}

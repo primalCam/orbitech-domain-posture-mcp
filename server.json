@@ -54,7 +54,7 @@
   "tools": [
     {
       "name": "domain_assess",
-      "description": "Run a full passive 5-pillar third-party vendor domain security audit (Email Auth, TLS, HTTP Headers, DNS/DNSSEC/CAA, security.txt) returning a 0-100 score, letter grade, risk tier, and remediations.",
+      "description": "Run a full passive 5-pillar third-party vendor domain security audit (Email Auth, TLS, HTTP Headers, DNS/DNSSEC/CAA, security.txt) returning a 0-100 score, letter grade, risk tier, and remediations. DKIM is checked against a list of known selectors, so a custom selector may be missed. An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -78,7 +78,7 @@
     },
     {
       "name": "domain_email_auth",
-      "description": "Audit domain email anti-spoofing posture: MX, SPF (including 10-lookup check), DMARC, DKIM selectors, MTA-STS policy, and BIMI.",
+      "description": "Audit domain email anti-spoofing posture: MX, SPF (including 10-lookup check), DMARC, DKIM selectors, MTA-STS policy, and BIMI. DKIM is checked against a list of known selectors, so a custom selector may be missed. An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -94,7 +94,7 @@
     },
     {
       "name": "domain_headers",
-      "description": "Audit domain HTTPS/TLS transport, HTTP-to-HTTPS redirect, HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy, and cookies.",
+      "description": "Audit domain HTTPS/TLS transport, HTTP-to-HTTPS redirect, HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy, and cookies. An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -110,7 +110,7 @@
     },
     {
       "name": "domain_batch",
-      "description": "Batch-triage 1 to 10 vendor domains in parallel for third-party risk management (billed at 1 credit per domain).",
+      "description": "Batch-triage vendor domains for third-party risk management (billed at 1 credit per domain). Accepts exactly 1 domain per request. To check several domains, send one request per domain. DKIM is checked against a list of known selectors, so a custom selector may be missed. An incomplete check returns HTTP 503 with no score or grade. Prepaid credits aren't used for an incomplete check.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -120,8 +120,8 @@
               "type": "string"
             },
             "minItems": 1,
-            "maxItems": 10,
-            "description": "Array of 1 to 10 domains to audit."
+            "maxItems": 1,
+            "description": "Array containing exactly 1 domain to audit."
           }
         },
         "required": [
